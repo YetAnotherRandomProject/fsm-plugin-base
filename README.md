@@ -29,6 +29,10 @@ Ensuite :
 - Compteur de connexions par joueur, dans le stockage du plugin.
 - Réglage `block_stop_with_players` : refuse l'arrêt demandé depuis l'interface tant que des joueurs
   sont connectés (hook `manager.before_stop`).
+- Route HTTP `GET /api/ext/<id>/stats`, réservée aux modérateurs et plus : les compteurs en JSON.
+  Un plugin peut monter ses propres routes HTTP et WebSocket (`http.register`) ; `fsm.rs` fournit
+  aussi `send` (appel sans attente), `ws_send` et `next_timeout` pour les plugins qui gèrent
+  plusieurs choses à la fois.
 
 ## Autre langage
 
